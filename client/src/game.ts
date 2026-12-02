@@ -1,6 +1,9 @@
 import { io } from 'socket.io-client';
 
-export const socket = io({ transports: ['websocket', 'polling'], tryAllTransports: true });
+export const socket = io(import.meta.env.VITE_SOCKET_URL?.trim() || undefined, {
+  transports: ['websocket', 'polling'],
+  tryAllTransports: true
+});
 export const letters = ['A', 'B', 'C', 'D'];
 export type Question = { text: string; options: string[]; correct: number; seconds: number; points: number };
 export type Row = { id?: string; name: string; score: number; correct: number; rank: number };

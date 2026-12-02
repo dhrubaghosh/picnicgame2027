@@ -23,6 +23,10 @@ After building, run `npm test` to check the HTTP routes, multiplayer scoring, bo
 3. Under **Environment variables**, set `ADMIN_PASSCODE` to a strong secret and `DATA_DIR` to `/home/picnic-quiz-data` for persistent snapshots. Leave `CORS_ORIGINS` unset for same-origin hosting. It accepts a comma-separated allowlist if you serve clients from another origin. [Microsoft app settings reference](https://learn.microsoft.com/en-us/azure/app-service/reference-app-settings?tabs=kudu%2Cnode)
 4. Run one App Service instance and one Node process. Rooms live in process memory and share one snapshot file. Scale up vertically if needed, and keep the snapshot directory outside the deployed application files.
 
+## Vercel frontend with an Azure backend
+
+Deploy this repo to Azure App Service first and check that `/healthz` responds. Set `CORS_ORIGINS` in Azure to your Vercel site's HTTPS origin, without a trailing slash. In Vercel, set `VITE_SOCKET_URL` to the Azure app's HTTPS origin, then redeploy because Vite embeds the value at build time. Leave `VITE_SOCKET_URL` unset when Azure serves both the frontend and Socket.IO.
+
 ## Game and storage behavior
 
 - The host saves 5–10 questions before starting. The server reveals each answer automatically when the timer expires.
